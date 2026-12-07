@@ -13,12 +13,12 @@ Môi trường kiểm: Linux, Python 3.12, CPU, không có `GEMINI_API_KEY` (m�
 | N1 | Nhiều lớp + severity, chỉnh ngưỡng | ĐÃ CHẠY KIỂM CHỨNG | `PUT /api/settings/thresholds` CONF_MIN>CONF_HIGH → 400 |
 | N2 | Xu hướng ca, Western Electric, cụm ca + vị trí | ĐÃ CHẠY KIỂM CHỨNG | `pytest tests/test_spc.py`; `/api/alerts` sau seed bắt PB2412-06, ô 2 (p=3.8e-16), cụm ca |
 | N3 | RCA 6M + 5-Whys, SOP/FMEA | ĐÃ CHẠY KIỂM CHỨNG (fallback) | `POST /api/rca/PB2412-06` đủ 6 nhánh, 5-Whys, trích SOP/FMEA. Nhánh Trợ lý AI CellGuard JSON: CHƯA KIỂM (không có key) |
-| N4 | Ngưỡng tin cậy tự chuyển người + quét ngưỡng | ĐÃ CODE, đường code đã chạy | `evaluate.py` chạy hết với model YOLOv8-seg thử 1 epoch (số vô nghĩa, đã xóa). **Số thật: chưa đo, chờ best.pt + data test** |
+| N4 | Ngưỡng tin cậy tự chuyển người + quét ngưỡng | ĐÃ CODE, đường code đã chạy | `evaluate.py` chạy hết với model YOLOv8-seg thử 1 epoch (số vô nghĩa, đã xóa). Số thật của best.pt (Kaggle T4, 07/12): box mAP50 0,908 trên 815 ảnh test, xem `reports/eval.md`. Quét `CONF_HIGH` bằng `evaluate.py`: chưa chạy |
 | N5 | SPC/FFT bảo trì | ĐÃ CHẠY KIỂM CHỨNG | `pytest tests/test_vibration.py` (đỉnh 87 Hz); `/api/maintenance` M-QC02 = MAINTENANCE, 2 máy kia OK |
 | N6 | OR-Tools lập lịch + BOM | ĐÃ CHẠY KIỂM CHỨNG | `pytest tests/test_scheduler.py` (không chồng lấn, tránh bảo trì, không vượt tồn, cách ly đổi phương án, INFEASIBLE có lý do); replan bằng lời (regex) OPTIMAL ~0.1 s |
 | N7 | Truy vết phả hệ lô | ĐÃ CHẠY KIỂM CHỨNG | `/api/trace/PB2412-06`: AL-2412-03 hạng 1 (Fisher p≈3.6e-11) |
 | N8 | Supervisor đa tác tử | ĐÃ CHẠY KIỂM CHỨNG | sau seed + simulate 5 ảnh PB2412-06: agent_run đủ inspection → analytics → trace_rca → planning → hitl, phương án #1 PROPOSED trong vài giây |
-| N9 | Bảo mật ảnh, độ trễ, cân bằng | Một phần | ảnh không token → 401 (smoke 5). Latency với model thử: 50–70 ms/ảnh CPU trong sandbox. Recall/false reject của model thật: **chưa đo** |
+| N9 | Bảo mật ảnh, độ trễ, cân bằng | Một phần | ảnh không token → 401 (smoke 5). Latency với model thử: 50–70 ms/ảnh CPU trong sandbox. best.pt thật: recall mức ảnh 98,0% (conf ≥ 0,25), CPU 4 nhân 91 ms/ảnh (`reports/eval.md`). False reject: **chưa đo** (không có ảnh tốt) |
 | R1 | Fail-safe trạm | ĐÃ CHẠY KIỂM CHỨNG (ảnh hỏng) | ảnh hỏng → NEEDS_REVIEW + HOLD; không REJECT khi chưa duyệt. Nhánh timeout 3 s: ĐÃ CODE, CHƯA KIỂM |
 | R2 | BOM bằng thuật toán | ĐÃ CHẠY KIỂM CHỨNG | `test_bom_arithmetic` |
 | R3 | LLM dịch ràng buộc, code validate | ĐÃ CODE, CHƯA KIỂM nhánh Trợ lý AI CellGuard | nhánh regex + validate đã chạy (`parsed_by=rules`) |
@@ -33,7 +33,7 @@ Môi trường kiểm: Linux, Python 3.12, CPU, không có `GEMINI_API_KEY` (m�
 2. Trong sandbox, `download.pytorch.org` bị chặn nên torch được cài từ PyPI; trên máy người dùng dùng lệnh torch CPU trong README.
 3. Một lần server tắt với lỗi `Intel oneMKL FATAL ERROR: Cannot load libtorch_cpu.so` khi upload model; khởi động lại thì upload chạy bình thường, chưa tái hiện được.
 4. Cần Python 3.10–3.12 (3.13 chưa kiểm).
-5. Số liệu đánh giá model (mAP, recall, false reject, latency của best.pt thật) chưa có: chạy `scripts/evaluate.py` sau khi có best.pt.
+5. Đã có số đo best.pt thật từ notebook Kaggle (`reports/eval.md`). Còn thiếu: false reject (cần ảnh cell tốt) và quét `CONF_HIGH` bằng `scripts/evaluate.py`.
 
 ## Bối cảnh Nissan LEAF và xem 3D (07/12)
 - Khung bối cảnh trung thực: xem README mục "Bối cảnh và nguồn dữ liệu". Số liệu cell LEAF là nguồn bên thứ ba, cần kiểm lại. Không khẳng định ảnh/model từ Nissan.

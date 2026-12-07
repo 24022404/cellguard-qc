@@ -188,8 +188,10 @@ python scripts/make_zip.py [--with-model]     # tạo ../visual-qc-app.zip
 ```
 `evaluate.py` đo mAP50/mAP50-95, precision/recall từng lớp, recall theo quyết định, false reject trên crop nền (bộ dữ liệu không có ảnh tốt), latency CPU p50/p95 ở 640 và 480, quét `CONF_HIGH` 0.40→0.80 và đề xuất ngưỡng; ghi `reports/eval.json|md` (hiện trên Cài đặt). Chưa có model/dữ liệu → ghi "chờ best.pt", không điền số.
 
+**Kết quả best.pt hiện tại** (notebook Kaggle T4, 07/12/2026, chi tiết `reports/eval.md`): YOLOv8n-seg trên 5.533 ảnh BatterySurAD sau khi bỏ 226 ảnh trùng giữa các split. Trên 815 ảnh test: box mAP50 0,908 (P 0,929, R 0,896), bắt được 98,0% ảnh có lỗi ở conf ≥ 0,25, CPU 4 nhân 91 ms/ảnh. Lớp `pouch_dent` yếu nhất (box mAP50 0,760). Chưa đo false reject vì bộ dữ liệu không có ảnh cell tốt.
+
 ## 12. Giới hạn và hướng phát triển
-- Không có ảnh cell tốt thật → false reject đo bằng crop vùng nền. Dữ liệu chuyền/BOM/rung/phả hệ là mô phỏng; SOP/FMEA tự soạn.
+- Không có ảnh cell tốt thật → chưa đo được false reject của best.pt (`evaluate.py` có thể đo tạm bằng crop vùng nền). Dữ liệu chuyền/BOM/rung/phả hệ là mô phỏng; SOP/FMEA tự soạn.
 - Chạy local thay vì deploy; lưu ảnh thư mục local thay MinIO; frontend JS thuần thay React (lựa chọn có chủ ý vì thời gian).
 - Hướng phát triển: deploy GPU cloud, MinIO/S3 cho ảnh, React frontend, camera thật qua GigE/RTSP, PLC thật cho tín hiệu HOLD/RELEASE/REJECT.
 

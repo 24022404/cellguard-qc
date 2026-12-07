@@ -1,6 +1,24 @@
 {
-  "status": "waiting",
-  "message": "Chờ best.pt / data test (không thấy model /nonexistent.pt). Chưa có số liệu.",
-  "generated_at": "2026-12-07 03:39:58",
-  "dry_run_stub_calls": 3
+  "status": "ok",
+  "source": "Notebook Kaggle (GPU Tesla T4), không phải scripts/evaluate.py. Số chép từ log chạy ngày 07/12/2026.",
+  "model": "best.pt (YOLOv8n-seg, imgsz 640, 40 epoch, best epoch 34)",
+  "dataset": "BatterySurAD (CC BY 4.0), 4 lớp. 5.533 ảnh sau khi bỏ 226 ảnh trùng md5 giữa các split",
+  "split": "test, 815 ảnh, 836 vùng lỗi",
+  "mAP50": 0.908,
+  "mAP50-95": 0.634,
+  "box_precision": 0.929,
+  "box_recall": 0.896,
+  "mask_mAP50": 0.743,
+  "mask_mAP50-95": 0.368,
+  "image_recall_conf025": 0.98,
+  "image_class_hit_conf025": 0.974,
+  "latency_mean_ms_cpu_pytorch": 91.4,
+  "latency_p95_ms": 94.9,
+  "latency_mean_ms_cpu_onnx": 100.9,
+  "latency_note": "CPU 4 nhân (Intel Xeon 2.00GHz trên Kaggle), batch 1, gồm tiền xử lý + suy luận + hậu xử lý",
+  "per_class_box_mAP50": {"pouch_scratch": 0.942, "pouch_contamination": 0.945, "pouch_fold": 0.986, "pouch_dent": 0.76},
+  "per_class_mask_mAP50": {"pouch_scratch": 0.717, "pouch_contamination": 0.789, "pouch_fold": 0.968, "pouch_dent": 0.496},
+  "false_reject": null,
+  "limits": "Bộ dữ liệu không có ảnh hàng tốt nên chưa đo được false reject. Lớp gán theo thư mục gốc của BatterySurAD nên có thể sai. Chưa quét CONF_HIGH bằng scripts/evaluate.py.",
+  "generated_at": "2026-12-07"
 }
