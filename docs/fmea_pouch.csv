@@ -1,0 +1,8 @@
+item,failure_mode,effect,cause,S,O,D,action
+pouch_dent,Móp vỏ pouch,Nguy cơ chập trong khi hóa thành; giảm tuổi thọ,Lực kẹp đồ gá/robot quá lớn; khay biến dạng,9,4,4,Hiệu chỉnh lực kẹp; thay khay; thêm tấm đệm (SOP 3.2)
+pouch_scratch,Xước bề mặt,Giảm khả năng chống ẩm của màng nhôm,Băng tải/khay có gờ sắc; rung băng tải,6,5,3,Mài gờ khay; kiểm tra băng tải (SOP 3.1)
+pouch_fold,Gấp/nhăn mép seal,Seal không kín; rò điện giải,Khuôn gấp lệch; sức căng màng sai; lô màng nhôm lỗi,8,4,5,Hiệu chỉnh khuôn gấp; kiểm IQC lô màng nhôm (SOP 3.3)
+pouch_contamination,Nhiễm bẩn/dị vật,Ăn mòn; lỗi bám dính nhãn,Đầu bơm điện giải nhỏ giọt; phòng sạch vượt hạt,5,5,4,Kiểm tra đầu bơm; đếm hạt; thay găng (SOP 3.4)
+màng nhôm,Lô màng nhôm không đạt độ dày/độ bền,Tăng xước/gấp/móp trên toàn lô,Nhà cung cấp lệch quy trình; IQC lấy mẫu thiếu,8,3,6,Cách ly lô; IQC 100%; yêu cầu 8D nhà cung cấp (SOP 5.3)
+máy băng tải,Bạc đạn mòn (rung bất thường),Rung làm xước/móp cell; dừng chuyền đột xuất,Thiếu bôi trơn; quá tải; hết tuổi thọ,7,3,3,Bảo trì dự đoán theo FFT/RMS; thay bạc đạn (SOP 6.1)
+đồ gá,Đồ gá mòn lệch vị trí,Lỗi lặp lại cùng vị trí trên cell,Mòn chốt định vị; lắp sai,7,3,5,Kiểm tra đồ gá đầu ca (SOP 5.2)

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CellGuard QC – Kiểm tra chất lượng bề mặt cell pin pouch</title>
+<meta name="description" content="CellGuard QC: hệ thống kiểm tra chất lượng bề mặt cell pin pouch cho pin xe điện (tham chiếu Nissan LEAF)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='4' width='20' height='26' rx='4' fill='%2322d3ee'/%3E%3Crect x='10' y='1' width='4' height='5' fill='%23f59e0b'/%3E%3Crect x='18' y='1' width='4' height='5' fill='%23cbd5e1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="v4.css">
+<script src="icons.js"></script>
+</head>
+<body class="view-landing">
+
+<!-- ================= LANDING ================= -->
+<div id="stage" aria-hidden="true">
+  <canvas id="hero3d"></canvas>
+  <video id="heroVideo" class="hidden" muted loop playsinline preload="none"></video>
+  <div id="cssBattery" class="css-battery hidden">
+    <div class="cb-rot">
+      <div class="cb-face f-front"></div><div class="cb-face f-back"></div>
+      <div class="cb-face f-left"></div><div class="cb-face f-right"></div>
+      <div class="cb-face f-top"></div><div class="cb-face f-bottom"></div>
+      <div class="cb-tab t1"></div><div class="cb-tab t2"></div>
+      <div class="cb-scan"></div>
+    </div>
+  </div>
+  <div class="stage-vignette"></div>
+</div>
+
+<section id="landing" class="view">
+  <nav class="land-nav">
+    <div class="brand"><span class="logo-cell"></span>CellGuard <b>QC</b></div>
+    <div class="row"><span data-themeslot></span><button class="btn ghost sm" data-go="login">Đăng nhập</button></div>
+  </nav>
+  <div class="hero">
+    <div id="heroDrag" title="Kéo để xoay, cuộn để phóng to, nhấp đúp để về lại" aria-hidden="true"></div>
+    <div class="hero-text">
+      <p class="eyebrow reveal">CellGuard QC · Hệ thống sản xuất thông minh</p>
+      <h1 class="reveal" style="--d:1">Hệ thống kiểm tra chất lượng bề mặt <span class="grad">cell pin pouch</span> cho pin xe điện <span class="ref">(tham chiếu Nissan LEAF)</span></h1>
+      <p class="lead reveal" style="--d:2">Chụp ảnh cell, hệ thống tự khoanh vùng vết móp, xước, gấp nếp, nhiễm bẩn rồi đề xuất đạt hay không đạt. Ca nghi ngờ được chuyển cho Trưởng QC duyệt trước khi loại bỏ.</p>
+      <div class="cta-row reveal" style="--d:3">
+        <button class="btn primary lg" id="ctaStart" data-go="login"><span>Bắt đầu kiểm tra</span><i class="arrow">→</i></button>
+        <a class="btn ghost lg" href="#features">Xem tính năng</a>
+      </div>
+      <div class="hero-stats reveal" style="--d:4">
+        <div><b data-count="4">0</b><span>lớp lỗi vỏ pouch</span></div>
+        <div><b data-count="3">0</b><span>mức nghiêm trọng</span></div>
+        <div><b data-count="5">0</b><span>agent phối hợp</span></div>
+      </div>
+    </div>
+    </div>
+  <div class="scroll-hint">Cuộn xuống<i></i></div>
+
+  <section id="features" class="features">
+    <h2 class="sec-title fx-up">Một agent, đủ vòng chất lượng</h2>
+    <div class="feat-grid">
+      <article class="feat fx-up"><div class="fi" data-ic="inspect"></div><h3>Phát hiện lỗi</h3><p>YOLOv8-seg khoanh vùng 4 lớp lỗi vỏ pouch, vẽ box và đa giác trên ảnh.</p></article>
+      <article class="feat fx-up"><div class="fi" data-ic="scale"></div><h3>PASS/FAIL theo luật</h3><p>Ngưỡng tin cậy, mức nghiêm trọng và diện tích do code tính. LLM chỉ giải thích.</p></article>
+      <article class="feat fx-up"><div class="fi" data-ic="hand"></div><h3>HITL</h3><p>Hàng mơ hồ hoặc lỗi nghiêm trọng chờ Trưởng QC duyệt trước khi loại bỏ.</p></article>
+      <article class="feat fx-up"><div class="fi" data-ic="maint"></div><h3>SPC &amp; bảo trì</h3><p>p-chart, Western Electric, cụm lỗi theo ca/vị trí, FFT rung động máy.</p></article>
+      <article class="feat fx-up"><div class="fi" data-ic="plan"></div><h3>Lập lịch OR-Tools</h3><p>CP-SAT tái lập lịch chuyền với ràng buộc tồn kho BOM theo lô vật tư.</p></article>
+      <article class="feat fx-up"><div class="fi" data-ic="trace"></div><h3>Truy vết lô</h3><p>Phả hệ lô thành phẩm ↔ lô vật tư, kiểm định thống kê và RCA 5-Whys/Ishikawa.</p></article>
+    </div>
+    <div class="flow fx-up">
+      <span>Ảnh từ trạm</span><i>→</i><span>Phát hiện</span><i>→</i><span>Phân loại</span><i>→</i><span>Quyết định</span><i>→</i><span class="hl">HITL</span><i>→</i><span>SPC · Truy vết · Lập lịch</span>
+    </div>
+    <div class="land-foot fx-up">
+      <button class="btn primary lg" data-go="login"><span>Vào hệ thống</span><i class="arrow">→</i></button>
+      <p class="legal">Dữ liệu vận hành là kịch bản mô phỏng; mô hình huấn luyện trên bộ BatterySurAD (CC BY 4.0)</p>
+    </div>
+  </section>
+</section>
+
+<!-- ================= LOGIN ================= -->
+<section id="login" class="view" hidden>
+  <button class="btn ghost sm back" data-go="landing">← Trang giới thiệu</button>
+  <div class="login-card glass">
+    <div class="brand center"><span class="logo-cell"></span>CellGuard <b>QC</b></div>
+    <h2>Đăng nhập</h2>
+    <form id="loginForm" autocomplete="on">
+      <div class="field"><input name="username" id="lu" autocomplete="username" required placeholder=" "><label for="lu">Tên đăng nhập</label></div>
+      <div class="field"><input name="password" id="lp" type="password" autocomplete="current-password" required placeholder=" "><label for="lp">Mật khẩu</label></div>
+      <p class="err" id="loginErr" role="alert"></p>
+      <button type="submit" class="btn primary block" id="loginBtn"><span>Đăng nhập</span></button>
+    </form>
+      </div>
+</section>
+
+<!-- ================= APP ================= -->
+<section id="app" class="view" hidden>
+  <aside id="sidebar">
+    <div class="brand"><span class="logo-cell"></span>CellGuard <b>QC</b></div>
+    <nav id="tabs"></nav>
+    <div class="side-foot"><div id="who" class="who"></div></div>
+  </aside>
+  <div id="main">
+    <header id="topbar">
+      <button class="icon-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+      <h1 id="pageTitle">Trang chủ</h1>
+      <span class="grow"></span>
+      <div id="modelChip" class="chip"></div>
+      <button class="icon-btn" id="helpBtn" aria-label="Xem lại hướng dẫn" title="Xem lại hướng dẫn 3 bước">?</button>
+      <span data-themeslot></span>
+      <div id="userMenu"></div>
+    </header>
+    <div id="pages"></div>
+    <footer id="legal" class="legal">Dữ liệu vận hành là kịch bản mô phỏng; mô hình huấn luyện trên bộ BatterySurAD (CC BY 4.0)</footer>
+  </div>
+</section>
+
+<div id="toasts" aria-live="polite"></div>
+<dialog id="detailDlg" class="dlg"><button class="icon-btn dlg-x" data-close>✕</button><div id="detailBody"></div></dialog>
+
+<!-- Chatbot -->
+<button id="chatFab" class="hidden" aria-label="Trợ lý QC"><span class="fab-ico" id="fabIco"></span><span class="fab-ping"></span></button>
+<section id="chatPanel" class="glass" hidden>
+  <header><div><b>Trợ lý QC</b><small id="chatSub">Hỏi về lô, lỗi, cảnh báo, bảo trì, SOP</small></div>
+    <div><button class="icon-btn" id="chatClear" title="Xóa hội thoại">⟲</button><button class="icon-btn" id="chatClose" title="Đóng">✕</button></div></header>
+  <div id="chatLog"></div>
+  <div id="chatChips"></div>
+  <form id="chatForm"><textarea id="chatInput" rows="1" placeholder="Nhập câu hỏi…" maxlength="1000"></textarea>
+    <button class="btn primary sm" id="chatSend">Gửi</button></form>
+</section>
+
+<script src="vendor/chart-4.6.3.umd.min.js" defer></script>
+<script src="motion.js"></script>
+<script src="app.js" defer></script>
+<script src="ops.js" defer></script>
+<script src="chat.js" defer></script>
+<script src="theme.js" defer></script>
+<script src="v3.js" defer></script>
+<script src="v4.js" defer></script>
+<script type="module" src="landing.js"></script>
+</body>
+</html>

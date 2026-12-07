@@ -1,0 +1,17 @@
+# Pinned from `pip freeze` of the dev venv (Python 3.12, 2026-12-07). Direct dependencies only.
+# Install torch CPU FIRST (see README):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+fastapi==0.165.2
+uvicorn[standard]==0.55.0
+python-multipart==0.0.34
+pillow==13.0.0
+httpx==0.29.0
+numpy==2.5.5
+scipy==1.18.1
+ortools==9.15.6755
+langgraph==1.2.25
+google-genai==3.7.0
+python-dotenv==1.2.4
+ultralytics==8.4.229
+reportlab==5.0.1
+pytest==9.2.0

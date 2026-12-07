@@ -1,0 +1,6 @@
+{
+  "status": "waiting",
+  "message": "Chờ best.pt / data test (không thấy model /nonexistent.pt). Chưa có số liệu.",
+  "generated_at": "2026-12-07 03:39:58",
+  "dry_run_stub_calls": 3
+}
